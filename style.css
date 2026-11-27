@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Design System - Sistema de Rescate y Adopción Animal
+   CSS3 puro: variables, modelo de cajas, estados interactivos y responsive
+   ========================================================================== */
+
+:root {
+  /* Paleta de colores corporativa */
+  --color-primary: #1d6f5c;
+  --color-primary-hover: #155546;
+  --color-primary-soft: rgba(29, 111, 92, 0.14);
+
+  --color-secondary: #2b4c7e;
+  --color-secondary-hover: #1e365c;
+  --color-secondary-soft: rgba(43, 76, 126, 0.14);
+
+  --color-danger: #c62828;
+  --color-danger-hover: #9e1b1b;
+  --color-danger-soft: rgba(198, 40, 40, 0.14);
+
+  --color-success: #2e7d32;
+  --color-success-soft: rgba(46, 125, 50, 0.14);
+
+  --color-warning: #ef6c00;
+  --color-warning-soft: rgba(239, 108, 0, 0.16);
+
+  /* Colores neutros */
+  --bg-page: #f4f7f6;
+  --bg-surface: #ffffff;
+  --text-main: #1f2933;
+  --text-muted: #52606d;
+  --border-color: #cbd2d9;
+
+  /* Tipografía base */
+  --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 1.5;
+
+  /* Modelo de cajas: radios, espaciados y sombras */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+  --focus-ring: 0 0 0 3px rgba(29, 111, 92, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+}
+
+/* Contenedor principal de demostración */
+.ui-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ui-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.ui-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.85rem;
+  color: var(--color-primary);
+}
+
+.ui-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.ui-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-section__title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   1. Botones (.btn)
+   -------------------------------------------------------------------------- */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:focus,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+}
+
+.btn--secondary:focus,
+.btn--secondary:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-secondary-soft);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn--danger:hover {
+  background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.btn--danger:focus,
+.btn--danger:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-danger-soft);
+}
+
+/* --------------------------------------------------------------------------
+   2. Formularios (.form-group, .form-input, .form-select)
+   -------------------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:hover,
+.form-select:hover {
+  border-color: var(--color-primary);
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: #fcfffe;
+  box-shadow: var(--focus-ring);
+}
+
+/* Selector avanzado: campos obligatorios marcados con required */
+.form-input:required,
+.form-select:required {
+  border-left: 4px solid var(--color-secondary);
+}
+
+.form-input:required:focus,
+.form-select:required:focus {
+  border-left-color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Tarjetas de animales (.animal-card)
+   -------------------------------------------------------------------------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-surface);
+  border: 1px solid #e4e7eb;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.animal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+}
+
+.animal-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.animal-card__title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.animal-card__meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.animal-card__desc {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.animal-card__footer {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   4. Alertas / Badges de urgencia y estado (.badge)
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
+
+.badge--alta {
+  color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+  border-color: rgba(198, 40, 40, 0.3);
+}
+
+.badge--media {
+  color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+  border-color: rgba(239, 108, 0, 0.35);
+}
+
+.badge--baja {
+  color: var(--color-success);
+  background-color: var(--color-success-soft);
+  border-color: rgba(46, 125, 50, 0.3);
+}
+
+.badge--info {
+  color: var(--color-secondary);
+  background-color: var(--color-secondary-soft);
+  border-color: rgba(43, 76, 126, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Diseño adaptable (Responsive)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  .form-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

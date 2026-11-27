@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Kit - Sistema de Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="ui-container">
+    <header class="ui-header">
+      <h1>UI Kit — Rescate y Adopción Animal</h1>
+      <p>Librería de componentes visuales reutilizables en CSS3 puro (botones, formularios, tarjetas y badges).</p>
+    </header>
+
+    <!-- Sección de Alertas / Badges -->
+    <section class="ui-section" aria-labelledby="badges-title">
+      <h2 id="badges-title" class="ui-section__title">Alertas y Badges de Urgencia / Estado</h2>
+      <div class="btn-group">
+        <span class="badge badge--alta">Urgencia Alta</span>
+        <span class="badge badge--media">Urgencia Media</span>
+        <span class="badge badge--baja">Urgencia Baja</span>
+        <span class="badge badge--info">Disponible para adopción</span>
+      </div>
+    </section>
+
+    <!-- Sección de Botones -->
+    <section class="ui-section" aria-labelledby="buttons-title">
+      <h2 id="buttons-title" class="ui-section__title">Botones</h2>
+      <div class="btn-group">
+        <button type="button" class="btn btn--primary">Registrar rescate</button>
+        <button type="button" class="btn btn--secondary">Ver ficha de adopción</button>
+        <button type="button" class="btn btn--danger">Reportar emergencia</button>
+      </div>
+    </section>
+
+    <!-- Sección de Formularios -->
+    <section class="ui-section" aria-labelledby="form-title">
+      <h2 id="form-title" class="ui-section__title">Formulario de Registro de Caso</h2>
+      <form class="form-grid" action="#" method="post">
+        <div class="form-group">
+          <label class="form-label" for="nombre-animal">Nombre o identificador del animal</label>
+          <input
+            class="form-input"
+            type="text"
+            id="nombre-animal"
+            name="nombre-animal"
+            placeholder="Ej. Canela"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="especie">Especie</label>
+          <select class="form-select" id="especie" name="especie" required>
+            <option value="">Seleccione una especie</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="otro">Otro animal doméstico</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ubicacion">Sector o ubicación del reporte</label>
+          <input
+            class="form-input"
+            type="text"
+            id="ubicacion"
+            name="ubicacion"
+            placeholder="Ej. Sector centro"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="urgencia">Nivel de urgencia</label>
+          <select class="form-select" id="urgencia" name="urgencia" required>
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        <div class="form-group form-group--full">
+          <button type="submit" class="btn btn--primary">Guardar reporte</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sección de Tarjetas (Cards) -->
+    <section class="ui-section" aria-labelledby="cards-title">
+      <h2 id="cards-title" class="ui-section__title">Tarjetas de Animales</h2>
+      <div class="cards-grid">
+        <article class="animal-card">
+          <div>
+            <div class="animal-card__header">
+              <h3 class="animal-card__title">Max</h3>
+              <span class="badge badge--alta">Urgencia Alta</span>
+            </div>
+            <p class="animal-card__meta">Perro · Mestizo · 2 años</p>
+            <p class="animal-card__desc">Rescatado en vía pública con herida leve en pata delantera; requiere atención veterinaria inicial.</p>
+          </div>
+          <div class="animal-card__footer">
+            <button type="button" class="btn btn--primary">Atender caso</button>
+            <button type="button" class="btn btn--danger">Emergencia</button>
+          </div>
+        </article>
+
+        <article class="animal-card">
+          <div>
+            <div class="animal-card__header">
+              <h3 class="animal-card__title">Luna</h3>
+              <span class="badge badge--media">Urgencia Media</span>
+            </div>
+            <p class="animal-card__meta">Gata · Doméstica · 1 año</p>
+            <p class="animal-card__desc">En observación y desparasitación previa a su publicación para adopción responsable.</p>
+          </div>
+          <div class="animal-card__footer">
+            <button type="button" class="btn btn--secondary">Ver detalle</button>
+          </div>
+        </article>
+
+        <article class="animal-card">
+          <div>
+            <div class="animal-card__header">
+              <h3 class="animal-card__title">Toby</h3>
+              <span class="badge badge--baja">Urgencia Baja</span>
+            </div>
+            <p class="animal-card__meta">Perro · Criollo · 3 años</p>
+            <p class="animal-card__desc">Vacunado, esterilizado y sociabilizado; listo para proceso de adopción.</p>
+          </div>
+          <div class="animal-card__footer">
+            <button type="button" class="btn btn--primary">Postular adopción</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
